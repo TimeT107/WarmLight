@@ -1,0 +1,91 @@
+plugins {
+    id 'com.android.library'
+    id 'org.jetbrains.kotlin.android'
+    id 'org.jetbrains.kotlin.plugin.compose'
+    id 'org.jetbrains.kotlin.plugin.serialization'
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+android {
+    namespace 'com.tailscale.ipn'
+
+    compileSdk 37
+    compileSdkMinor 1
+
+    defaultConfig {
+        minSdk 26
+        targetSdk 36
+
+        manifestPlaceholders.leanbackRequired = "false"
+        buildConfigField "boolean", "USE_GOOGLE_DNS_FALLBACK", "true"
+        buildConfigField "String", "TS_VERSION_NAME", "\"1.107.0-md3e\""
+    }
+
+    compileOptions {
+        encoding "UTF-8"
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+        coreLibraryDesugaringEnabled true
+    }
+
+    buildFeatures {
+        buildConfig = true
+        compose = true
+    }
+
+    lint {
+        abortOnError false
+    }
+
+    packaging {
+        resources {
+            excludes += '/META-INF/*.md'
+        }
+    }
+}
+
+dependencies {
+    def composeBom = platform('androidx.compose:compose-bom:2026.11.01')
+    implementation composeBom
+
+    implementation 'androidx.core:core:1.19.1'
+    implementation 'androidx.core:core-ktx:1.19.1'
+    implementation 'androidx.fragment:fragment:1.9.1'
+    implementation 'androidx.browser:browser:1.10.0'
+    implementation 'androidx.security:security-crypto:1.1.0'
+    implementation 'androidx.work:work-runtime:2.12.0'
+    implementation 'androidx.work:work-runtime-ktx:2.12.0'
+
+    implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
+    implementation 'org.jetbrains.kotlin:kotlin-reflect:2.2.10'
+
+    implementation 'androidx.compose.material3:material3:1.5.0'
+    implementation 'androidx.compose.material:material-icons-core'
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.ui:ui-tooling-preview'
+    implementation 'androidx.compose.animation:animation'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-compose:2.11.0'
+    implementation 'androidx.activity:activity-compose:1.13.0'
+
+    implementation 'androidx.navigation:navigation-compose:2.10.2'
+    implementation 'androidx.navigation:navigation-ui-ktx:2.10.2'
+
+    implementation 'io.coil-kt.coil3:coil-compose:3.6.3'
+    implementation 'io.coil-kt.coil3:coil-network-okhttp:3.6.3'
+    implementation 'com.google.zxing:core:3.5.4'
+    implementation 'com.patrykandpatrick.vico:compose:3.3.1'
+    implementation 'com.patrykandpatrick.vico:compose-m3:3.3.1'
+
+    // Tailscale Go core (built with gomobile bind)
+    implementation files('libs/libtailscale.aar')
+
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
+}
